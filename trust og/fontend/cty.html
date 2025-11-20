@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OG Trust — Meme Coin</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">OG Trust</a>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="siteNav">
+        <a href="#home">Home</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#about">About</a>
+        <a href="#community">Community</a>
+      </nav>
+      <div class="header-cta">
+        <button class="btn btn-primary">Buy</button>
+        <button class="btn btn-outline">Contract</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Hero -->
+    <section class="home" id="home">
+      <div class="container home-inner">
+        <div class="home-image">
+          <img src="image/hero.png" alt="OG Trust mascot illustration">
+        </div>
+        <div class="home-text">
+          <h1>OG Trust — A playful meme coin with community-first launches</h1>
+          <p class="lead">Join the decentralized community, vote on features, and enjoy fair launches with anti-whale tokenomics.</p>
+          <div class="home-cta">
+            <a href="#tokenomics" class="btn">Tokenomics</a>
+            <a href="#roadmap" class="btn">Roadmap</a>
+          </div>
+          <ul class="home-features">
+            <li>Reflective rewards</li>
+            <li>Auto-liquidity & burn</li>
+            <li>Community governance</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section id="tokenomics" class="section container">
+      <h2>Tokenomics</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Total Supply</h3>
+          <p>1,000,000,000 OG</p>
+        </div>
+        <div class="card">
+          <h3>Tax</h3>
+          <p>4% Reflection / 3% Auto-Liquidity / 3% Burn</p>
+        </div>
+        <div class="card">
+          <h3>Anti-Whale</h3>
+          <p>Max wallet 2% on launch</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="section container">
+      <h2>Roadmap</h2>
+      <ol class="roadmap">
+        <li>Launch & community building</li>
+        <li>Exchange listings & staking</li>
+        <li>Merch, NFTs & governance portal</li>
+      </ol>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section container">
+      <h2>About OG Trust</h2>
+      <p>OG Trust is a community-driven meme token focused on fairness, transparency, and fun. This site is a marketing front-end — always verify contract addresses and audits before interacting.</p>
+    </section>
+
+    <!-- Community / Submit Suggestion -->
+    <section id="community" class="section container">
+      <div class="community-grid">
+        <div class="community-info">
+          <h2>Community & Suggestions</h2>
+          <p>Have an idea, feature request, or feedback? Submit it below — the community votes on top suggestions and we prioritize the most popular requests.</p>
+          <ul class="community-links">
+            <li><a href="#" target="_blank" rel="noopener">Join our Discord</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Forum</a></li>
+          </ul>
+          <div class="community-note">
+            <strong>Note:</strong> Do not submit private keys or sensitive information. Submissions are public and used for community planning.
+          </div>
+        </div>
+
+        <div class="community-form-wrap">
+          <form id="suggestionForm" class="suggestion-form" autocomplete="off" novalidate>
+            <h3>Submit a Suggestion</h3>
+            <label for="s-name">Name</label>
+            <input id="s-name" name="name" type="text" placeholder="Your name or handle" required>
+            <label for="s-email">Email (optional)</label>
+            <input id="s-email" name="email" type="email" placeholder="you@example.com">
+            <label for="s-category">Category</label>
+            <select id="s-category" name="category" required>
+              <option value="">Choose a category</option>
+              <option>Tokenomics</option>
+              <option>Community Events</option>
+              <option>Partnerships</option>
+              <option>UI / Website</option>
+              <option>Other</option>
+            </select>
+            <label for="s-text">Suggestion</label>
+            <textarea id="s-text" name="suggestion" rows="6" placeholder="Describe your idea in detail" required></textarea>
+            <label class="file-label" for="s-file">Attach (optional)</label>
+            <input id="s-file" name="attachment" type="file" accept=".png,.jpg,.jpeg,.pdf,.txt">
+            <label class="checkbox">
+              <input type="checkbox" id="s-subscribe" name="subscribe">
+              Subscribe to updates about this suggestion
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit</button>
+              <button type="button" id="formReset" class="btn btn-outline">Reset</button>
+            </div>
+            <div id="formFeedback" class="form-feedback" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© OG Trust — Meme Coin. This is a demo website for educational purposes.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal interactivity: scroll to sections smoothly
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // mobile navbar toggle
+    (function(){
+      const btn = document.getElementById('mobileMenuBtn');
+      const nav = document.getElementById('siteNav');
+
+      function closeNav(){
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+      }
+      function openNav(){
+        nav.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+
+      btn.addEventListener('click', e => {
+        const isOpen = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // close when clicking a nav link (mobile)
+      nav.addEventListener('click', e => {
+        if (e.target.tagName === 'A' && window.innerWidth <= 900) closeNav();
+      });
+
+      // close when clicking outside
+      document.addEventListener('click', e => {
+        if (window.innerWidth > 900) return;
+        if (!nav.contains(e.target) && !btn.contains(e.target)) closeNav();
+      });
+
+      // ensure nav resets on resize
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 900){
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded','false');
+        }
+      });
+    })();
+
+    // suggestion form handling: client-side validation + save to localStorage (demo)
+    (function(){
+      const form = document.getElementById('suggestionForm');
+      const feedback = document.getElementById('formFeedback');
+      const resetBtn = document.getElementById('formReset');
+
+      function showMessage(msg, ok = true){
+        feedback.hidden = false;
+        feedback.textContent = msg;
+        feedback.className = 'form-feedback ' + (ok ? 'ok' : 'error');
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        feedback.hidden = true;
+
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const category = form.category.value;
+        const suggestion = form.suggestion.value.trim();
+
+        if (!name || !category || !suggestion){
+          showMessage('Please fill name, category and suggestion.', false);
+          return;
+        }
+
+        // read file name if provided (no upload in demo)
+        const file = form.attachment.files[0];
+        const attachmentName = file ? file.name : null;
+
+        // build suggestion object
+        const entry = {
+          id: 's_' + Date.now(),
+          name, email, category, suggestion,
+          attachmentName,
+          subscribed: !!form.subscribe.checked,
+          createdAt: new Date().toISOString()
+        };
+
+        // store in localStorage (demo serverless storage)
+        const key = 'ogtrust_suggestions';
+        const existing = JSON.parse(localStorage.getItem(key) || '[]');
+        existing.unshift(entry);
+        localStorage.setItem(key, JSON.stringify(existing));
+
+        showMessage('Thanks — your suggestion was saved locally. Community voting integration coming soon.');
+        form.reset();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        feedback.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>
