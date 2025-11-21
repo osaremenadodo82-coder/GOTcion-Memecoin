@@ -1,3 +1,12 @@
+<?php
+session_start();
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit;
+}
+?>
+
+
 <!-- ...existing code... -->
 <!doctype html>
 <html lang="en">
@@ -22,6 +31,11 @@
       </nav>
       <div class="header-cta">
         <div class="header-cta">
+          <div class="header-cta">
+  
+            <a href="login.php" class="btn btn-primary">Login</a>
+            <a href="register.php" class="btn btn-outline">Register</a>
+
     <a href="login.php" class="btn btn-primary">Login</a>
     <a href="register.php" class="btn btn-outline">Register</a>
    </div>
